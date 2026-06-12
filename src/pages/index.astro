@@ -1,73 +1,99 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Proyectos from '../components/Proyectos.astro';
+import Plantillas from '../components/Plantillas.astro';
 import Habilidades from '../components/Habilidades.astro';
 import Footer from '../components/Footer.astro';
 ---
 
-<Layout title="Portafolio | David Guevara">
+<Layout title="David Guevara | Desarrollador Web Premium">
 	
-
-	<section class="flex flex-col gap-8 pb-20 pt-10">
+	<section class="flex flex-col gap-10 md:gap-16 pb-24 pt-12 md:pt-20">
 		<div class="absolute top-6 left-6 w-12 h-12 opacity-80 hover:opacity-100 transition-opacity">
-        <img src="/logo.svg" alt="Logo DG" />
-    </div>
-
-    <section class="flex flex-col gap-8 pb-20 pt-10"></section>
-		
-		<div class="animate-fade-in-down">
-			<img 
-				src="/perfil.jpg" 
-				alt="Foto de perfil" 
-				class="w-32 h-32 rounded-full border-4 border-cyan-400/50 object-cover shadow-[0_0_30px_rgba(34,211,238,0.2)] hover:scale-105 transition-transform duration-300"
-			/>
+			<img src="/logo.svg" alt="Logo DG" class="filter drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]" />
 		</div>
 
-		<div class="animate-fade-in-down delay-100">
-			<span class="text-cyan-400 text-xs md:text-sm tracking-widest border border-cyan-400/30 px-3 py-1 rounded bg-cyan-400/5 shadow-[0_0_10px_rgba(34,211,238,0.2)]">
-				● SYSTEM_ONLINE
-			</span>
-		</div>
-
-		<h1 class="text-5xl md:text-7xl font-bold text-white leading-tight">
-			Hola, soy <br />
-			<span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-600 animate-pulse-slow">
-				David Guevara
-			</span>
-		</h1>
-
-		<p class="text-xl md:text-2xl text-gray-400 max-w-2xl border-l-2 border-purple-500/50 pl-4">
-			&lt;Desarrollador Web /&gt; apasionado por crear interfaces dinámicas y eficientes. 
-			Especializado en <strong>Vue.js</strong> y <strong>Astro</strong>, usando Inteligencia Artificial para optimizar el flujo de desarrollo.
-		</p>
-
-		<div class="mt-8 p-4 md:p-6 border border-white/10 rounded-lg bg-black/40 backdrop-blur-md max-w-lg shadow-2xl">
-			<div class="flex gap-2 mb-4 border-b border-white/5 pb-2">
-				<div class="w-3 h-3 rounded-full bg-red-500/50"></div>
-				<div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
-				<div class="w-3 h-3 rounded-full bg-green-500/50"></div>
+		<!-- Perfil y Status -->
+		<div class="flex flex-col md:flex-row items-center md:items-center gap-10 md:gap-16 animate-fade-in-down">
+			<div class="relative group flex-shrink-0">
+				<div class="absolute inset-0 bg-gradient-to-r from-cyan-400 to-purple-600 rounded-full blur-2xl opacity-50 group-hover:opacity-80 transition-opacity duration-500"></div>
+				<img 
+					src="/perfil.jpg" 
+					alt="Foto de perfil" 
+					class="relative w-48 h-48 md:w-72 md:h-72 rounded-full border-4 border-white/20 object-cover shadow-2xl z-10 transition-transform duration-500 group-hover:scale-105"
+				/>
+				<div class="absolute bottom-4 right-4 w-6 h-6 bg-green-500 border-4 border-[#030014] rounded-full z-20 shadow-[0_0_15px_rgba(34,197,94,0.8)]"></div>
 			</div>
-			<div class="font-mono text-sm space-y-2">
-				<p class="text-gray-500">Last login: Today from 127.0.0.1</p>
-				<p class="text-purple-400">➜  ~ <span class="text-gray-300">init portfolio --dev</span></p>
-				<p class="text-gray-400">> Cargando proyectos...</p>
-				<p class="text-gray-400">> Integrando IA...</p>
-				<p class="text-green-400">> Hecho. Stack actualizado.</p>
-				<p class="text-purple-400 animate-pulse">➜  ~ <span class="w-2 h-4 bg-gray-500 inline-block align-middle ml-1"></span></p>
+			
+			<div class="flex flex-col items-center md:items-start text-center md:text-left flex-grow">
+				<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel mb-6 border-cyan-400/30">
+					<span class="relative flex h-2 w-2">
+					  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+					  <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+					</span>
+					<span class="text-cyan-300 text-xs font-semibold tracking-wider uppercase">Disponible para proyectos</span>
+				</div>
+
+				<h1 class="text-5xl md:text-7xl lg:text-8xl font-extrabold text-white leading-tight mb-6 tracking-tight">
+					Hola, soy <br class="hidden md:block" />
+					<span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 animate-pulse-slow">
+						David Guevara
+					</span>
+				</h1>
+
+				<p class="text-lg md:text-2xl text-gray-400 max-w-2xl font-light leading-relaxed">
+					Desarrollador Web especializado en crear <span class="text-gray-200 font-medium">interfaces premium</span> y aplicaciones de alto rendimiento. Convierto ideas complejas en experiencias digitales memorables usando <strong class="text-cyan-400">Vue.js</strong> y <strong class="text-purple-400">Astro</strong>.
+				</p>
 			</div>
 		</div>
 
-		<div class="flex flex-wrap gap-4 mt-4">
-			<a href="#proyectos" class="group relative px-6 py-3 font-bold text-black bg-white overflow-hidden rounded transition-all hover:bg-cyan-400 hover:text-white hover:scale-105 active:scale-95">
+		<!-- Terminal Glassmorphism -->
+		<div class="mt-12 mx-auto md:mx-0 w-full max-w-3xl">
+			<div class="glass-panel rounded-xl overflow-hidden shadow-2xl border border-white/10 transition-transform duration-500 hover:border-white/20">
+				<!-- Terminal Header -->
+				<div class="bg-black/40 px-4 py-3 flex items-center gap-2 border-b border-white/5">
+					<div class="flex gap-2">
+						<div class="w-3 h-3 rounded-full bg-[#ff5f56] shadow-[0_0_8px_rgba(255,95,86,0.6)]"></div>
+						<div class="w-3 h-3 rounded-full bg-[#ffbd2e] shadow-[0_0_8px_rgba(255,189,46,0.6)]"></div>
+						<div class="w-3 h-3 rounded-full bg-[#27c93f] shadow-[0_0_8px_rgba(39,201,63,0.6)]"></div>
+					</div>
+					<div class="mx-auto text-xs font-mono text-gray-500">david@workspace:~</div>
+				</div>
+				<!-- Terminal Body -->
+				<div class="p-6 font-mono text-sm md:text-base space-y-3 bg-black/20 backdrop-blur-md">
+					<p class="text-gray-400">Last login: Today from 192.168.1.1</p>
+					<div class="flex items-start gap-2">
+						<span class="text-purple-400 font-bold">➜</span>
+						<span class="text-cyan-400">~</span>
+						<span class="text-white">npm run build:portfolio</span>
+					</div>
+					<div class="pl-5 space-y-1 text-gray-300">
+						<p class="text-gray-400">> Optimizando assets...</p>
+						<p class="text-gray-400">> Aplicando estilos premium...</p>
+						<p class="text-green-400 font-medium">> ✨ Build successful. Ready to impress.</p>
+					</div>
+					<div class="flex items-center gap-2 pt-2">
+						<span class="text-purple-400 font-bold">➜</span>
+						<span class="text-cyan-400">~</span>
+						<span class="w-2.5 h-5 bg-gray-400 inline-block animate-pulse"></span>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- CTA Buttons -->
+		<div class="flex flex-wrap items-center justify-center md:justify-start gap-6 mt-8">
+			<a href="#proyectos" class="relative inline-flex items-center justify-center px-8 py-4 font-bold text-white transition-all duration-300 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-lg hover:from-cyan-400 hover:to-blue-500 hover:shadow-[0_0_30px_rgba(34,211,238,0.4)] hover:-translate-y-1">
 				Ver Proyectos
-				<span class="absolute right-2 top-2 w-2 h-2 bg-black/20 rounded-full group-hover:bg-white/50"></span>
 			</a>
-			<a href="mailto:tuemail@ejemplo.com" class="px-6 py-3 border border-white/20 text-white rounded hover:bg-white/10 transition-colors hover:border-cyan-400/50">
-				Contactar_
+			<a href="mailto:tuemail@ejemplo.com" class="inline-flex items-center justify-center px-8 py-4 font-semibold text-gray-300 transition-all duration-300 border border-white/20 rounded-lg glass-panel hover:bg-white/10 hover:text-white hover:border-cyan-400/50 hover:-translate-y-1">
+				Contactar
 			</a>
 		</div>
 
 	</section>
+
+	<Plantillas />
 
 	<Proyectos />
 	
