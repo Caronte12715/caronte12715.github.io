@@ -1,10 +1,13 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
-import vue from '@astrojs/vue';
+import tailwindcss from '@tailwindcss/vite';
+import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://Caronte12715.github.io',
-  integrations: [tailwind(), vue()],
+  integrations: [sitemap()],
+  vite: {
+    plugins: [tailwindcss()]
+  }
 });
